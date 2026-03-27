@@ -1,0 +1,16 @@
+name: Keep Service Alive
+
+# Trigger workflow:
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: 
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping my service
+        run: |
+          echo "Pinging service..."
+          curl -s -o /dev/null -w "%{http_code}\n" https://badminton-main.onrender.com/actuator/health
